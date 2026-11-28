@@ -402,10 +402,97 @@ img{max-width:100%;display:block}
 .gh-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .gh-fallback{font-size:13px;color:var(--muted);margin-top:12px}
 @media (max-width:900px){.gh-grid{grid-template-columns:1fr}.gh-map iframe{height:340px}}
+
+/* ---- Recap redesign ---- */
+.stats-inner.four{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.stats-inner.four{grid-template-columns:1fr 1fr}.stats-inner.four .stat:nth-child(2){border-right:0}.stats-inner.four .stat{border-bottom:1px solid rgba(255,255,255,.28)}}
+@media(max-width:680px){.stats-inner.four .stat{border-right:0}}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px 40px}
+.sec-head .lead{margin:0}
+.text-link{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:2px solid var(--orange);padding-bottom:2px;white-space:nowrap}
+.text-link:hover{color:var(--orange)}
+
+/* Gallery */
+.gallery{background:#fff}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:12px;margin-top:36px}
+.gal figure{margin:0;position:relative;overflow:hidden;border-radius:12px;background:var(--chip)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.gal figure:hover img{transform:scale(1.03)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 11px;font-size:13px;font-weight:500;color:#fff;background:linear-gradient(to top,rgba(10,42,68,.85),rgba(10,42,68,0))}
+.gal .big{grid-column:span 2;grid-row:span 2}
+.gal .tall{grid-row:span 2}
+.gal .wide{grid-column:span 2}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}}
+@media(max-width:520px){.gal{grid-template-columns:1fr;grid-auto-rows:220px}.gal .big,.gal .wide{grid-column:span 1}.gal .big{grid-row:span 1}}
+.gal-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:22px;font-size:14.5px;color:var(--muted)}
+.gal-foot a{color:var(--navy)}
+
+/* Timeline people */
+.tl-people{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
+.tl-people li{font-size:14.5px;color:var(--ink);line-height:1.5;padding-left:14px;position:relative}
+.tl-people li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.tl-people b{color:var(--navy);font-weight:600}
+.tl-people span{color:var(--muted)}
+.tl-sub{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:var(--navy-soft);margin:14px 0 2px}
+.timeline{max-width:860px}
+
+/* Presenting organizations */
+.orgs{background:var(--navy-deep);color:#fff}
+.orgs .kicker{color:var(--orange)}
+.orgs .h-sec{color:#fff}
+.orgs .lead{color:#cdddea}
+.org-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:38px}
+@media(max-width:960px){.org-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.org-grid{grid-template-columns:1fr}}
+.org{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px}
+.org .rd{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:var(--orange)}
+.org h3{font-size:20px;line-height:1.08;color:#fff;margin:0}
+.org p{margin:auto 0 0;font-size:13.5px;color:#b9cddd;line-height:1.5}
+.org-note{margin:26px 0 0;font-size:14.5px;color:#cdddea;max-width:760px}
+
+/* Gratitude & sponsors */
+.thanks{background:var(--paper)}
+.grat{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start;margin-top:8px}
+@media(max-width:880px){.grat{grid-template-columns:1fr;gap:26px}}
+.grat-lead{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(22px,2.6vw,30px);line-height:1.12;color:var(--navy);margin:0}
+.grat-lead em{font-style:normal;color:var(--orange)}
+.grat-body p{margin:0 0 14px;font-size:15.5px;color:var(--ink)}
+.grat-body p:last-child{margin-bottom:0}
+.spon-head{margin-top:76px;border-top:1px solid var(--line);padding-top:54px}
+.logo-wall{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:30px}
+.logo-wall>.lw{flex:0 0 calc((100% - 56px)/5)}
+@media(max-width:1000px){.logo-wall>.lw{flex-basis:calc((100% - 42px)/4)}}
+@media(max-width:760px){.logo-wall>.lw{flex-basis:calc((100% - 28px)/3)}}
+@media(max-width:480px){.logo-wall>.lw{flex-basis:calc((100% - 14px)/2)}}
+.lw{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 14px 14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;min-height:158px;text-align:center}
+.lw .lw-img{flex:1;display:flex;align-items:center;justify-content:center;width:100%}
+.lw img{max-width:88%;max-height:74px;width:auto;height:auto;object-fit:contain}
+.lw span{font-size:11.5px;line-height:1.3;color:var(--muted);font-weight:500}
+
+/* Organizers */
+.team{background:#fff}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+@media(max-width:860px){.team-grid{grid-template-columns:1fr}}
+.person{border-top:4px solid var(--orange);background:var(--paper);border-radius:0 0 12px 12px;padding:24px 24px 26px}
+.person h3{font-size:24px;color:var(--navy);margin:0 0 4px}
+.person .role{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;color:var(--navy-soft);margin:0 0 12px}
+.person p{margin:0;font-size:15px;color:var(--ink)}
+.team-note{margin:20px 0 0;font-size:13px;color:var(--muted);font-style:italic}
+
+/* Next steps */
+.next-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.next-grid{grid-template-columns:1fr}}
+.next{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 26px;display:flex;flex-direction:column;gap:10px}
+.next h3{font-size:22px;color:var(--navy);margin:0}
+.next p{margin:0;font-size:15px;color:var(--ink);flex:1}
+.next a.text-link{align-self:flex-start;margin-top:6px}
+.foot-cta .l2 a{color:inherit;text-decoration:none}
+.foot-cta .l2 a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
 
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
@@ -417,12 +504,12 @@ img{max-width:100%;display:block}
       <span></span><span></span><span></span>
     </button>
     <nav class="nav-links" id="navLinks" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#recap">What Happened</a>
-      <a href="#people">Organizers</a>
-      <a href="/resources/">Resources</a>
-      <a href="#thanks">Thank You</a>
-      <a class="btn" href="#photos">Share Photos</a>
+      <a href="#photos">Photos</a>
+      <a href="#day">The Day</a>
+      <a href="#organizations">Presenters</a>
+      <a href="#thanks">Sponsors</a>
+      <a href="#organizers">Organizers</a>
+      <a class="btn" href="/resources/">Resources</a>
     </nav>
   </div>
 </header>
@@ -434,18 +521,16 @@ img{max-width:100%;display:block}
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">Event Recap</span>
+      <span class="eyebrow">Event recap &middot; September 18, 2026</span>
       <h1>Washington Assembly of <span class="line2">Restorative Practices</span></h1>
-      <p class="hero-tag">On September 18, 2026, Washington held its first statewide convening for restorative justice, reentry, and justice system innovation, built from the ground up to include rural and tribal voices. Here's what happened, and where to go next.</p>
+      <p class="hero-tag">Washington's first statewide convening for restorative justice, reentry, and justice system innovation, built from the ground up to include rural and tribal voices.</p>
       <ul class="facts">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Friday, September 18, 2026</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>8:00 AM &ndash; 5:30 PM</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Discovery Hall, UW Bothell</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.1A5 5 0 0 1 22 19"/></svg>160+ attendees from 20+ counties</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Friday, September 18, 2026</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Discovery Hall, University of Washington Bothell</li>
       </ul>
       <div class="hero-cta">
-        <a class="btn" href="#photos">Share Your Photos</a>
-        <a class="btn ghost" href="/resources/">Explore Resources</a>
+        <a class="btn" href="#day">See how the day unfolded</a>
+        <a class="btn ghost" href="#photos">Photos</a>
       </div>
     </div>
     <div class="hero-art">
@@ -456,11 +541,12 @@ img{max-width:100%;display:block}
 </section>
 
 <!-- STATS -->
-<section class="stats" aria-label="WARP at a glance">
-  <div class="stats-inner">
+<section class="stats" aria-label="WARP 2026 at a glance">
+  <div class="stats-inner four">
     <div class="stat"><div class="num">160+</div><div class="lab">Attendees</div></div>
-    <div class="stat"><div class="num">8&ndash;5:30</div><div class="lab">Full-Day Convening</div></div>
-    <div class="stat"><div class="num">20+</div><div class="lab">Counties Represented</div></div>
+    <div class="stat"><div class="num">20+</div><div class="lab">Counties represented</div></div>
+    <div class="stat"><div class="num">8</div><div class="lab">Presenting organizations</div></div>
+    <div class="stat"><div class="num">19</div><div class="lab">Sponsors</div></div>
   </div>
 </section>
 
@@ -468,188 +554,195 @@ img{max-width:100%;display:block}
 <section class="section" id="about">
   <div class="wrap about-grid">
     <div class="about reveal">
-      <p class="kicker">About the day</p>
-      <div class="pull">Washington's first statewide convening for restorative justice, reentry, and justice system innovation.</div>
-      <p>WARP was built different. We funded participation from rural reentry organizations in counties across Washington and centered tribal voices as program leaders.</p>
-      <p>Travel, lodging, and access costs were underwritten for organizations that otherwise could not have been in the room.</p>
+      <p class="kicker">About WARP</p>
+      <div class="pull">Geography and budget should not determine who gets a seat at a statewide conversation.</div>
+      <p>Statewide conversations about justice in Washington have usually happened in Seattle, among people who already knew each other. WARP was designed to change who is in the room.</p>
+      <p>Sponsorship covered travel and lodging for rural reentry organizations and Tribal Nations, and tribal leaders guided the program from the opening welcome to the closing panel.</p>
     </div>
     <div class="about-card reveal">
       <h3>One day. The whole state in the room.</h3>
-      <p>WARP brought together corrections leaders, tribal justice practitioners, rural nonprofits, behavioral health and housing providers, researchers, policymakers, and people with lived experience for a single day of learning, connection, and policy dialogue at Discovery Hall on the University of Washington Bothell campus.</p>
+      <p>Corrections leaders and tribal leaders, defenders and prosecutors, behavioral health and housing providers, legislative staff, researchers, program staff from Grays Harbor to Stevens County, and people who have been through the system themselves spent a day learning together at Discovery Hall on the University of Washington Bothell campus.</p>
     </div>
   </div>
 </section>
 
-<!-- WHAT HAPPENED -->
-<section class="section sched" id="recap">
+<!-- PHOTOS -->
+<section class="section gallery" id="photos">
   <div class="wrap">
-    <p class="kicker">What happened</p>
-    <h2 class="h-sec">The day, start to finish</h2>
-    <p class="lead">WARP opened under tribal protocol, with a welcome from Chairman Leonard Forsman of the Suquamish Tribe, an opening song and prayer, and a round dance. George Farrell's keynote on cultural identity set the frame for everything after it. The morning moved through a reentry panel and two workshops, and midday brought a presentation from Shelton and the Raven Warrior Canoe Family. In the afternoon, eight community organizations from across the state ran breakouts on how they serve people coming home, and the day closed with a lived-experience panel: Nothing About Us Without Us.</p>
-    <div class="timeline">
-      <div class="tl-item reveal"><div class="tl-time">9:00 AM</div><span class="tag tribal">Tribal-centered</span><div class="tl-title">Welcome, song &amp; prayer</div><p class="tl-detail">Welcome from Chairman Leonard Forsman of the Suquamish Tribe, President of the Affiliated Tribes of Northwest Indians, followed by an opening song and prayer from Carolyn Hartness, opening remarks from Greg Gardner, and an overview of the convening.</p></div>
-      <div class="tl-item reveal"><div class="tl-time">9:40 AM</div><span class="tag tribal">Tribal-centered</span><div class="tl-title">Expectations &amp; round dance</div><p class="tl-detail">Bobbie Bush, ReEntry Specialist and Tribal Elder of the Confederated Tribes of the Chehalis Reservation, led introductions and the sharing of expectations, followed by a cultural awareness experience with a round dance and wellness activity.</p></div>
-      <div class="tl-item reveal"><div class="tl-time">10:15 AM</div><span class="tag keynote">Keynote</span><div class="tl-title">George Farrell</div><p class="tl-detail">Cultural Identity and Connection to Culture.</p></div>
-      <div class="tl-item reveal"><div class="tl-time">11:00 AM</div><div class="tl-title">Concurrent sessions</div><p class="tl-detail">A reentry panel, a workshop led by Unkitawa, and a medicine workshop. Unkitawa, led by Wesley Roach (Lakota, Cheyenne River Sioux Tribe), also helped shape the day's agenda and breakout sessions.</p></div>
-      <div class="tl-item reveal"><div class="tl-time">12:00 PM</div><span class="tag cross">Cross-systems learning</span><div class="tl-title">Presentation: Shelton</div><p class="tl-detail">Charles Longshore and Hector &ldquo;Tito&rdquo; Ortiz joined virtually from the Washington Corrections Center in Shelton. This was the heart of the day. The Raven Warrior Canoe Family followed at 12:45.</p></div>
-      <div class="tl-item reveal"><div class="tl-time">1:00 PM</div><div class="tl-title">Lunch</div><p class="tl-detail">Catered by Natoncks Metsu, a Native-owned company in Renton led by chef Jason Vickers, with lunch sponsored by the Washington Statewide Reentry Council and remarks from Secretary of State Steve Hobbs.</p></div>
-      <div class="tl-item reveal"><div class="tl-time">1:45 PM</div><div class="tl-title">Breakouts, round one</div><p class="tl-detail">Each organization walked through what it does, who it serves, and how to refer, and every attendee went home with a printed referral packet covering all eight. Round one: Compassionate Addiction Treatment (CAT Spokane, Spokane County), Coastal Community Action Program (Grays Harbor, Pacific, Mason, Lewis, Clark &amp; Thurston counties), X-Change Recovery (Clark County), and Revive (Spokane County).</p></div>
-      <div class="tl-item reveal"><div class="tl-time">3:00 PM</div><div class="tl-title">Breakouts, round two</div><p class="tl-detail">Tri-County Community Health Fund (Stevens County), Underground Ministries (Skagit County), Recovery Caf&eacute; of Clark County and its Recovery Navigator Program (Clark, Skamania &amp; Klickitat counties), and Homey Corps (Kitsap, Jefferson &amp; Clallam counties).</p></div>
-      <div class="tl-item reveal"><div class="tl-time">4:00 PM</div><div class="tl-title">Closing panel: Nothing About Us Without Us</div><p class="tl-detail">Lived experience in restorative practices, law, and policymaking, followed by a reception and networking until 5:30.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ORGANIZERS & SPEAKERS -->
-<section class="section why" id="people">
-  <div class="wrap">
-    <p class="kicker">The people behind the day</p>
-    <h2 class="h-sec">Organizers</h2>
-    <div class="res-grid three" style="margin-top:30px">
-      <div class="card res-card reveal">
-        <span class="res-meta">Co-founder</span>
-        <h3>Candice Baughman</h3>
-        <p>Candice serves on the Washington Statewide Reentry Council, where she represents people with lived experience of incarceration and reentry. She led WARP's sponsorship effort from Thurston County and pushed to make sure the convening reached rural Washington, because someone coming home from prison could be from any county in the state.</p>
-      </div>
-      <div class="card res-card reveal">
-        <span class="res-meta">Co-founder</span>
-        <h3>Michael Florez</h3>
-        <p>Michael is with the Downtown Seattle Association, a WARP partner, and co-founded WARP, helping build the convening from an idea into a statewide gathering.</p>
-      </div>
-      <div class="card res-card reveal">
-        <span class="res-meta">Co-founder</span>
-        <h3>David Lund</h3>
-        <p>David is president of BarNone, the nonprofit behind Reentry Idaho, a North Idaho reentry program that served 110 people with substance use disorders and saw recidivism 67% below Idaho's statewide three-year rate. He works as the Criminal Justice Specialist in the Civic Engagement Program at the Washington Secretary of State's Office, sits on the Thurston County Treatment Sales Tax Advisory Board, and is an Executive MPA candidate at the University of Washington's Evans School of Public Policy and Governance.</p>
-      </div>
-    </div>
-
-    <p class="res-note" style="margin-top:22px">WARP is an independent, community-organized convening. Organizer affiliations are listed for identification only.</p>
-
-    <h2 class="h-sec" style="margin-top:70px">Who spoke</h2>
-    <ul class="law-list reveal" style="margin-top:24px">
-      <li><span class="cite">Chairman Leonard Forsman</span><span class="what">Chairman of the Suquamish Tribe and President of the Affiliated Tribes of Northwest Indians. Opening welcome</span></li>
-      <li><span class="cite">Bobbie Bush</span><span class="what">ReEntry Specialist and Tribal Elder, Confederated Tribes of the Chehalis Reservation. Introductions and sharing of expectations</span></li>
-      <li><span class="cite">Greg Gardner</span><span class="what">Opening remarks</span></li>
-      <li><span class="cite">George Farrell</span><span class="what">Engagement Program Manager, HealthierHere; Hunkpapa Lakota, Standing Rock. Keynote: Cultural Identity and Connection to Culture</span></li>
-      <li><span class="cite">Unkitawa &amp; Wesley Roach</span><span class="what">Workshop and agenda partners. Wesley is Lakota and enrolled in the Cheyenne River Sioux Tribe</span></li>
-      <li><span class="cite">Reentry panel</span><span class="what">Reentry from different perspectives: Casey McDonald (rural), Ralph Dunuan (urban), and Carolyn Hartness, Success Coach with the Welcome Home Reentry Program (state and tribal). Carolyn also opened the day with song and prayer</span></li>
-      <li><span class="cite">Charles Longshore</span><span class="what">Presented from inside the Washington Corrections Center in Shelton on restoration from an inside perspective. Charles's tribal voting rights advocacy helped lead the Affiliated Tribes of Northwest Indians (ATNI) to pass four resolutions</span></li>
-      <li><span class="cite">Hector &ldquo;Tito&rdquo; Ortiz</span><span class="what">Presented alongside Charles from Shelton, sharing his story and what he has built since. Tito is an artist, and his work was the cover of the WARP program</span></li>
-      <li><span class="cite">Raven Warrior Canoe Family</span><span class="what">Midday program</span></li>
-      <li><span class="cite">Secretary of State Steve Hobbs</span><span class="what">Lunch remarks</span></li>
-      <li><span class="cite">Closing panel</span><span class="what">Nothing About Us Without Us: Chris Barone (Goodtraveler), Director of Court Services, Port Gamble S&#39;Klallam Tribe; Victor Estrada, Wenatchee Caf&eacute; and Chair of the Central Washington Recovery Coalition; and David Lund</span></li>
-      <li><span class="cite">Breakout leaders</span><span class="what">CAT Spokane, Coastal Community Action Program, X-Change, Revive, Tri-County Community Health Fund, Underground Ministries, Recovery Caf&eacute;, and Homey Corps</span></li>
-    </ul>
-
-    <div class="res-callout soft reveal" style="margin:44px 0 0">
-      <h3>In the news</h3>
-      <p>The Washington State Department of Commerce wrote about WARP and the Statewide Reentry Council's role in it, including the push to bring rural and tribal reentry providers into the room. <a href="https://www.commerce.wa.gov/why-reentry-matters-investing-in-individuals-builds-strong-communities/" target="_blank" rel="noopener">Read &ldquo;Why reentry matters&rdquo; on commerce.wa.gov &rarr;</a></p>
-    </div>
-  </div>
-</section>
-
-<!-- WHY -->
-<section class="section why" id="why">
-  <div class="wrap">
-    <p class="kicker">Why WARP</p>
-    <h2 class="h-sec">Four reasons WARP matters</h2>
-    <div class="why-grid">
-      <div class="card reveal"><p class="ct">Learn</p><p>Breakout sessions on reentry, housing, behavioral health, employment, and civic engagement, led by practitioners and researchers from across the state.</p></div>
-      <div class="card reveal"><p class="ct">Connect</p><p>A rare cross-sector space where corrections leaders, tribal practitioners, rural nonprofits, policymakers, and people with lived experience share the same room.</p></div>
-      <div class="card reveal"><p class="ct">Advance</p><p>Actionable policy dialogue tied to live reform questions in Washington. Learning with real statewide reach, not just inspiration.</p></div>
-      <div class="card reveal"><p class="ct">Elevate</p><p>Healing-centered, culturally grounded justice models built into every program segment and centered from beginning to end.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- BROAD PARTICIPATION -->
-<section class="section broad" id="broad">
-  <div class="wrap broad-grid">
-    <div class="reveal">
-      <p class="kicker">Built for broad participation</p>
-      <h2 class="h-sec">We made the room reflect the state.</h2>
-      <p>Statewide justice convenings have historically been anchored in Seattle and shaped primarily by urban organizations. <span class="emph">WARP was designed from the start to be different.</span></p>
-      <p>Travel, lodging, and access costs were covered for organizations across Washington, including rural reentry programs and Tribal Nations, so that being in the room did not depend on what a budget could absorb.</p>
-    </div>
-    <div class="reveal">
-      <p class="broad-quote">Geography and budget should not determine who gets a seat at a statewide conversation.</p>
-    </div>
-  </div>
-</section>
-
-<!-- RECAP -->
-<section class="section reg" id="thanks">
-  <div class="wrap">
-    <p class="kicker">The turnout</p>
-    <h2 class="h-sec">Washington showed up</h2>
-    <div class="reg-grid" style="margin-top:34px">
-      <div class="free-card reveal">
-        <p class="free-eyebrow">Statewide turnout</p>
-        <div class="free-big">160+</div>
-        <p class="free-copy">More than 160 attendees joined us from 20+ counties across Washington. Thank you to everyone who made the trip, and to everyone who wanted to be there and couldn't.</p>
-      </div>
-      <div class="reg-note reveal">
-        <span class="tg">With gratitude</span>
-        <h3>To everyone who made the day happen</h3>
-        <p>Thank you to the attendees, speakers, breakout leaders, sponsors, and partner organizations who filled the room and shaped the conversation. WARP was Washington's first statewide convening of its kind, and it happened because of you.</p>
-        <p>This convening exists because of Wesley Roach, Janel McFeat, and Greg Gardner, who made it possible, and because of Bobbie Bush and Leslie Burnett Locke, whose work behind the scenes made it real.</p>
-        <p>A special thank you to Beth Troseth at the Department of Corrections, who carried the planning inside the walls and made the Shelton presentation possible, and to Hector &ldquo;Tito&rdquo; Ortiz of the Spokane Tribe of Indians, whose art became the program cover.</p>
-        <p>Questions about the day? Email <a href="mailto:info@warpconference.org">info@warpconference.org</a>.</p>
-      </div>
-    </div>
-
-    <h2 class="h-sec" style="margin-top:70px" id="sponsors">Thank you to our sponsors</h2>
-    <p class="lead">Sponsorship underwrote travel and lodging so rural reentry organizations and Tribal Nations could be in the room.</p>
-    <div class="chips reveal">
-      <span class="chip">The Chehalis Tribe</span>
-      <span class="chip">Cowlitz Indian Tribe</span>
-      <span class="chip">Unkitawa</span>
-      <span class="chip">Tribal Sons</span>
-      <span class="chip">Washington Statewide Reentry Council</span>
-      <span class="chip">Washington Secretary of State</span>
-      <span class="chip">Washington State Office of Public Defense</span>
-      <span class="chip">Peer Workforce Development</span>
-      <span class="chip">Pioneer Human Services</span>
-      <span class="chip">Chuckanut Health Foundation</span>
-      <span class="chip">Interaction Transition</span>
-      <span class="chip">Washington State Health Care Authority</span>
-      <span class="chip">Innovate the State: Washington State Productivity Board</span>
-      <span class="chip">Office of Behavioral Health Advocacy</span>
-      <span class="chip">Washington State Department of Social and Health Services</span>
-      <span class="chip">Washington State Department of Corrections</span>
-      <span class="chip">Downtown Seattle Association &amp; Metropolitan Improvement District</span>
-      <span class="chip">Homey Corps</span>
-      <span class="chip">Second Look Justice Coalition</span>
-    </div>
-  </div>
-</section>
-
-<!-- SHARE PHOTOS -->
-<section class="section" id="photos">
-  <div class="wrap">
-    <div class="photos-box reveal">
+    <div class="sec-head">
       <div>
-        <p class="kicker" style="color:var(--orange)">Share the day</p>
-        <h3>Got photos from WARP?</h3>
-        <p>Send us what you captured, from the round dance to the closing panel, and we'll add them to the shared album. Email your photos to <a href="mailto:info@warpconference.org" style="color:#fff;text-decoration:underline">info@warpconference.org</a>.</p>
-        <p>You can also browse and download everything the community has shared so far.</p>
-        <div class="photos-actions">
-          <a class="btn" href="mailto:info@warpconference.org">Email your photos</a>
-          <a class="btn ghost" href="https://photos.app.goo.gl/AP3xjypQQ9fjA66C6" target="_blank" rel="noopener">View the shared album</a>
-        </div>
+        <p class="kicker">In pictures</p>
+        <h2 class="h-sec">The day in photos</h2>
       </div>
+      <a class="text-link" href="https://photos.app.goo.gl/AP3xjypQQ9fjA66C6" target="_blank" rel="noopener">See the full album &rarr;</a>
+    </div>
+    <div class="gal reveal">
+      <figure class="big"><img src="/assets/photos/room.webp" width="1800" height="1350" alt="A full lecture hall of attendees in Discovery Hall facing two screens showing the WARP title slide" loading="lazy" decoding="async"><figcaption>A full house in Discovery Hall</figcaption></figure>
+      <figure class="wide"><img src="/assets/photos/keynote.webp" width="1200" height="900" alt="George Farrell delivers the keynote, Cultural Identity and Connection to Culture, to a seated audience" loading="lazy" decoding="async"><figcaption>George Farrell's keynote</figcaption></figure>
+      <figure><img src="/assets/photos/reentry-panel.webp" width="1200" height="900" alt="Three panelists seated in front of slides for the panel Reentry from Different Perspectives" loading="lazy" decoding="async"><figcaption>Reentry from Different Perspectives</figcaption></figure>
+      <figure><img src="/assets/photos/casey-mcdonald.webp" width="1200" height="900" alt="Casey McDonald speaking at the podium beneath a slide with his name" loading="lazy" decoding="async"><figcaption>Casey McDonald</figcaption></figure>
+      <figure class="tall"><img src="/assets/photos/breakout.webp" width="900" height="1200" alt="Presenters lead an afternoon breakout session, one holding a microphone" loading="lazy" decoding="async"><figcaption>Afternoon breakouts</figcaption></figure>
+      <figure class="wide"><img src="/assets/photos/resource-tables.webp" width="1200" height="900" alt="Resource and exhibitor tables, including Choose 180, the Secretary of State Productivity Board, and the Cowlitz Indian Tribe" loading="lazy" decoding="async"><figcaption>Resource tables on Floor 1</figcaption></figure>
+      <figure class="tall"><img src="/assets/photos/hallway.webp" width="900" height="1200" alt="Two attendees smiling together in the hallway" loading="lazy" decoding="async"><figcaption>Between sessions</figcaption></figure>
+      <figure class="wide"><img src="/assets/photos/audience.webp" width="1200" height="900" alt="Attendees seated in the lecture hall listening to a session" loading="lazy" decoding="async"><figcaption>Listening in</figcaption></figure>
+    </div>
+    <div class="gal-foot">
+      <span>Photos shared by attendees. Out of respect for tribal protocol, we do not share photos of the morning ceremony.</span>
+      <span>Have photos from the day? Send them to <a href="mailto:info@warpconference.org">info@warpconference.org</a>.</span>
     </div>
   </div>
 </section>
 
-<!-- RESOURCES TEASER -->
-<section class="section" id="resources" style="padding-top:0">
+<!-- THE DAY -->
+<section class="section sched" id="day">
   <div class="wrap">
-    <div class="res-callout soft" style="margin:0">
-      <p class="kicker">Keep learning</p>
-      <h3>Restorative practices &amp; circle resources</h3>
-      <p>A starting library for Washington practitioners: where to find a circle keeper in your county, state programs, tribal peacemaking, training, law and policy, research, books, and free toolkits.</p>
-      <a class="btn dark" href="/resources/">Browse the resource library</a>
+    <p class="kicker">The program</p>
+    <h2 class="h-sec">How the day unfolded</h2>
+    <p class="lead">WARP opened under tribal protocol, moved through a keynote, a reentry panel, and a presentation from inside the Washington Corrections Center, and closed with people who have lived the system talking about how to change it.</p>
+    <div class="timeline">
+      <div class="tl-item reveal"><div class="tl-time">8:00 AM</div><div class="tl-title">Registration &amp; resource tables</div>
+        <p class="tl-detail">Exhibitor tables on Floor 1: Office of Behavioral Health Advocacy, Choose 180, Compassionate Addiction Treatment, DSHS, Downtown Seattle Association, Unkitawa, Pioneer Human Services, and the Washington State Productivity Board.</p></div>
+      <div class="tl-item reveal"><div class="tl-time">9:00 AM</div><span class="tag tribal">Tribal-centered</span><div class="tl-title">Welcome, song &amp; prayer</div>
+        <ul class="tl-people">
+          <li><b>Chairman Leonard Forsman</b><span>, Suquamish Tribe; President, Affiliated Tribes of Northwest Indians</span> &mdash; welcome</li>
+          <li><b>Carolyn Hartness</b><span>, Welcome Home Reentry Program</span> &mdash; opening song and prayer</li>
+          <li><b>Greg Gardner</b> &mdash; opening remarks</li>
+        </ul></div>
+      <div class="tl-item reveal"><div class="tl-time">9:40 AM</div><span class="tag tribal">Tribal-centered</span><div class="tl-title">Expectations &amp; round dance</div>
+        <ul class="tl-people">
+          <li><b>Bobbie Bush</b><span>, ReEntry Specialist and Tribal Elder, Confederated Tribes of the Chehalis Reservation</span> &mdash; introductions and sharing of expectations, followed by a round dance and wellness activity</li>
+        </ul></div>
+      <div class="tl-item reveal"><div class="tl-time">10:15 AM</div><span class="tag keynote">Keynote</span><div class="tl-title">Cultural Identity and Connection to Culture</div>
+        <ul class="tl-people">
+          <li><b>George Farrell</b><span>, Engagement Program Manager, HealthierHere; Hunkpapa Lakota, Standing Rock</span></li>
+        </ul></div>
+      <div class="tl-item reveal"><div class="tl-time">11:00 AM</div><div class="tl-title">Concurrent sessions</div>
+        <p class="tl-sub">Panel: Reentry from Different Perspectives</p>
+        <ul class="tl-people">
+          <li><b>Casey McDonald</b><span>, Certified Peer Specialist, rural Olympic Peninsula</span></li>
+          <li><b>Ralph Dunuan</b><span>, Judicial Second Look Coalition; Seattle Central College</span></li>
+          <li><b>Carolyn Hartness</b><span>, Success Coach, Welcome Home Reentry Program</span></li>
+        </ul>
+        <p class="tl-sub">Workshops</p>
+        <ul class="tl-people">
+          <li><b>Unkitawa</b><span>, led by Wesley Roach (Lakota, Cheyenne River Sioux Tribe)</span> &mdash; cultural and spiritual identity in restorative practices</li>
+          <li><b>Medicine workshop</b></li>
+        </ul></div>
+      <div class="tl-item reveal"><div class="tl-time">12:00 PM</div><span class="tag cross">The heart of the day</span><div class="tl-title">A presentation from Shelton</div>
+        <p class="tl-detail">Joining virtually from the Washington Corrections Center, made possible by Beth Troseth at the Department of Corrections.</p>
+        <ul class="tl-people">
+          <li><b>Charles Longshore</b><span>, Skokomish Tribe; founding member, Washington State Coalition on Second Look</span> &mdash; his advocacy helped the Affiliated Tribes of Northwest Indians pass four resolutions</li>
+          <li><b>Hector &ldquo;Tito&rdquo; Ortiz</b><span>, Spokane Tribe of Indians; Peer Support Specialist</span> &mdash; also the artist behind the program cover</li>
+        </ul>
+        <p class="tl-detail" style="margin-top:10px">The Raven Warrior Canoe Family followed at 12:45.</p></div>
+      <div class="tl-item reveal"><div class="tl-time">1:00 PM</div><div class="tl-title">Lunch</div>
+        <p class="tl-detail">Catered by Natoncks Metsu, a Native-owned company in Renton led by chef Jason Vickers, and sponsored by the Washington Statewide Reentry Council.</p>
+        <ul class="tl-people">
+          <li><b>Secretary of State Steve Hobbs</b> &mdash; remarks</li>
+        </ul></div>
+      <div class="tl-item reveal"><div class="tl-time">1:45 &amp; 3:00 PM</div><div class="tl-title">Breakout sessions</div>
+        <p class="tl-detail">Two rounds of four sessions led by Washington reentry organizations. <a href="#organizations">Meet the presenters &darr;</a></p></div>
+      <div class="tl-item reveal"><div class="tl-time">4:00 PM</div><div class="tl-title">Closing panel: Nothing About Us Without Us</div>
+        <p class="tl-detail">Lived experience in restorative practices, law, and policymaking.</p>
+        <ul class="tl-people">
+          <li><b>Chris Barone (Goodtraveler)</b><span>, Director of Court Services, Port Gamble S&#39;Klallam Tribe</span></li>
+          <li><b>Victor Estrada</b><span>, Wenatchee Caf&eacute;; Chair, Central Washington Recovery Coalition</span></li>
+          <li><b>David Lund</b><span>, Criminal Justice Specialist, Office of the Secretary of State</span></li>
+        </ul></div>
+      <div class="tl-item reveal"><div class="tl-time">5:00 PM</div><div class="tl-title">Reception &amp; networking</div></div>
+    </div>
+
+    <div class="res-callout soft reveal" style="margin:48px 0 0;max-width:860px">
+      <h3>In the news</h3>
+      <p>The Washington State Department of Commerce wrote about WARP and the Statewide Reentry Council's role in it, including the push to bring rural and tribal reentry providers into the room. <a href="https://www.commerce.wa.gov/why-reentry-matters-investing-in-individuals-builds-strong-communities/" target="_blank" rel="noopener">Read &ldquo;Why reentry matters&rdquo; &rarr;</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- PRESENTING ORGANIZATIONS -->
+<section class="section orgs" id="organizations">
+  <div class="wrap">
+    <p class="kicker">Afternoon breakouts</p>
+    <h2 class="h-sec">Eight organizations, one referral packet</h2>
+    <p class="lead">Each organization walked through what it does, who it serves, and how to refer. Every attendee went home with a printed referral packet covering all eight.</p>
+    <div class="org-grid">
+      <div class="org reveal"><span class="rd">Round one</span><h3>Compassionate Addiction Treatment (CAT Spokane)</h3><p>Spokane County</p></div>
+      <div class="org reveal"><span class="rd">Round one</span><h3>Coastal Community Action Program</h3><p>Grays Harbor, Pacific, Mason, Lewis, Clark &amp; Thurston counties</p></div>
+      <div class="org reveal"><span class="rd">Round one</span><h3>X-Change Recovery</h3><p>Clark County</p></div>
+      <div class="org reveal"><span class="rd">Round one</span><h3>Revive</h3><p>Spokane County</p></div>
+      <div class="org reveal"><span class="rd">Round two</span><h3>Tri-County Community Health Fund</h3><p>Stevens County</p></div>
+      <div class="org reveal"><span class="rd">Round two</span><h3>Underground Ministries</h3><p>Skagit County</p></div>
+      <div class="org reveal"><span class="rd">Round two</span><h3>Recovery Caf&eacute; of Clark County &amp; Recovery Navigator Program</h3><p>Clark, Skamania &amp; Klickitat counties</p></div>
+      <div class="org reveal"><span class="rd">Round two</span><h3>Homey Corps</h3><p>Kitsap, Jefferson &amp; Clallam counties</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GRATITUDE & SPONSORS -->
+<section class="section thanks" id="thanks">
+  <div class="wrap">
+    <p class="kicker">With gratitude</p>
+    <h2 class="h-sec">Thank you</h2>
+    <div class="grat">
+      <p class="grat-lead reveal">This convening exists because of <em>Wesley Roach, Janel McFeat, and Greg Gardner</em>, who made it possible, and because of <em>Bobbie Bush and Leslie Burnett Locke</em>, whose work behind the scenes made it real.</p>
+      <div class="grat-body reveal">
+        <p>Thank you to Beth Troseth at the Department of Corrections, who carried the planning inside the walls and made the Shelton presentation possible, and to Hector &ldquo;Tito&rdquo; Ortiz of the Spokane Tribe of Indians, whose art became the program cover.</p>
+        <p>And thank you to the speakers, the breakout presenters, the tribal program leaders, and the more than 160 people who traveled from over 20 counties to be in the room. WARP was Washington's first statewide convening of its kind, and it happened because of you.</p>
+      </div>
+    </div>
+
+    <div class="spon-head sec-head">
+      <div>
+        <h2 class="h-sec" style="margin:0">Our sponsors</h2>
+      </div>
+      <p class="lead" style="max-width:520px">Sponsorship covered travel and lodging so rural reentry organizations and Tribal Nations could be in the room.</p>
+    </div>
+    <div class="logo-wall reveal">
+      <div class="lw"><div class="lw-img"><img src="/assets/logos/chehalis.webp" width="196" height="200" alt="" loading="lazy" decoding="async"></div><span>The Chehalis Tribe</span></div>
+      <div class="lw"><div class="lw-img"><img src="/assets/logos/cowlitz.webp" width="440" height="117" alt="" loading="lazy" decoding="async"></div><span>Cowlitz Indian Tribe</span></div>
+      <div class="lw"><div class="lw-img"><img src="/assets/logos/unkitawa.webp" width="155" height="200" alt="" loading="lazy" decoding="async"></div><span>Unkitawa</span></div>
+      <div class="lw"><div class="lw-img"><img src="/assets/logos/tribal-sons.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></div><span>Tribal Sons</span></div>
+      <div class="lw"><div class="lw-img"><img src="/assets/logos/reentry-council.webp" width="150" height="200" alt="" loading="lazy" decoding="async"></div><span>Washington Statewide Reentry Council</span></div>
+      <div class="lw"><div class="lw-img"><img src="/assets/logos/secretary-of-state.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></div><span>Washington Secretary of State</span></div>
+      <div class="lw"><div class="lw-img"><img src="/assets/logos/opd.webp" width="440" height="177" alt="" loading="lazy" decoding="async"></div><span>Washington State Office of Public Defense</span></div>
+      <div class="lw"><div class="lw-img"><img src="/assets/logos/peer-workforce.webp" width="137" height="200" alt="" loading="lazy" decoding="async"></div><span>Peer Workforce Development</span></div>
+      <div class="lw"><div class="lw-img"><img src="/assets/logos/pioneer.webp" width="440" height="119" alt="" loading="lazy" decoding="async"></div><span>Pioneer Human Services</span></div>
+      <div class="lw"><div class="lw-img"><img src="/assets/logos/chuckanut.webp" width="440" height="114" alt="" loading="lazy" decoding="async"></div><span>Chuckanut Health Foundation</span></div>
+      <div class="lw"><div class="lw-img"><img src="/assets/logos/interaction-transition.webp" width="440" height="125" alt="" loading="lazy" decoding="async"></div><span>Interaction Transition</span></div>
+      <div class="lw"><div class="lw-img"><img src="/assets/logos/hca.webp" width="440" height="76" alt="" loading="lazy" decoding="async"></div><span>Washington State Health Care Authority</span></div>
+      <div class="lw"><div class="lw-img"><img src="/assets/logos/productivity-board.webp" width="161" height="165" alt="" loading="lazy" decoding="async"></div><span>Washington State Productivity Board</span></div>
+      <div class="lw"><div class="lw-img"><img src="/assets/logos/obha.webp" width="190" height="160" alt="" loading="lazy" decoding="async"></div><span>Office of Behavioral Health Advocacy</span></div>
+      <div class="lw"><div class="lw-img"><img src="/assets/logos/dshs.webp" width="167" height="200" alt="" loading="lazy" decoding="async"></div><span>Washington State Department of Social and Health Services</span></div>
+      <div class="lw"><div class="lw-img"><img src="/assets/logos/doc.webp" width="440" height="174" alt="" loading="lazy" decoding="async"></div><span>Washington State Department of Corrections</span></div>
+      <div class="lw"><div class="lw-img"><img src="/assets/logos/dsa.webp" width="273" height="117" alt="" loading="lazy" decoding="async"></div><span>Downtown Seattle Association</span></div>
+      <div class="lw"><div class="lw-img"><img src="/assets/logos/homey-corps.webp" width="440" height="117" alt="" loading="lazy" decoding="async"></div><span>Homey Corps</span></div>
+      <div class="lw"><div class="lw-img"><img src="/assets/logos/second-look.webp" width="175" height="200" alt="" loading="lazy" decoding="async"></div><span>Second Look Justice Coalition</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORGANIZERS -->
+<section class="section team" id="organizers">
+  <div class="wrap">
+    <p class="kicker">The people behind WARP</p>
+    <h2 class="h-sec">Organizers</h2>
+    <div class="team-grid">
+      <div class="person reveal"><h3>Candice Baughman</h3><p class="role">Co-founder</p><p>Candice serves on the Washington Statewide Reentry Council, representing people with lived experience of incarceration and reentry. She led WARP's sponsorship effort and pushed for the convening to reach rural Washington.</p></div>
+      <div class="person reveal"><h3>Michael Florez</h3><p class="role">Co-founder</p><p>Michael is with the Downtown Seattle Association, a WARP partner and sponsor. He helped build WARP from an idea into a statewide gathering.</p></div>
+      <div class="person reveal"><h3>David Lund</h3><p class="role">Co-founder</p><p>David is the Criminal Justice Specialist in the Civic Engagement Program at the Office of the Secretary of State and president of BarNone, a reentry nonprofit. He is an Executive MPA candidate at the UW Evans School.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- KEEP GOING -->
+<section class="section" id="resources">
+  <div class="wrap">
+    <p class="kicker">Keep going</p>
+    <h2 class="h-sec">After WARP</h2>
+    <div class="next-grid" style="margin-top:30px">
+      <div class="next reveal"><h3>Resource library</h3><p>Where to find a circle keeper in your county, state programs, tribal peacemaking, training, law and policy, research, and free toolkits.</p><a class="text-link" href="/resources/">Browse the library &rarr;</a></div>
+      <div class="next reveal"><h3>Share your photos</h3><p>Send what you captured and we'll add it to the shared album. Please leave out ceremony unless you were invited to photograph it.</p><a class="text-link" href="mailto:info@warpconference.org?subject=WARP%20photos">Email your photos &rarr;</a></div>
+      <div class="next reveal"><h3>Stay in touch</h3><p>Questions about the day, or want to hear about WARP's next steps? We'd like to hear from you.</p><a class="text-link" href="mailto:info@warpconference.org?subject=Stay%20in%20touch">info@warpconference.org &rarr;</a></div>
     </div>
   </div>
 </section>
@@ -661,9 +754,9 @@ img{max-width:100%;display:block}
     <div class="foot-top">
       <div class="foot-cta">
         <div class="l1">September 18, 2026 &middot; UW Bothell.</div>
-        <div class="l2"><a href="mailto:info@warpconference.org?subject=Stay%20in%20touch">Stay in touch</a> with WARP.</div>
+        <div class="l2"><a href="mailto:info@warpconference.org?subject=Stay%20in%20touch">Stay in touch with WARP.</a></div>
       </div>
-      <a class="btn" href="#photos">Share your photos</a>
+      <a class="btn" href="/resources/">Resource library</a>
     </div>
     <div class="foot-legal" id="legal">
       <p><strong>About WARP.</strong> WARP is an independent, community-organized convening. Organizer affiliations are listed for identification only.</p>
